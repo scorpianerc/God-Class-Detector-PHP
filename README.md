@@ -45,7 +45,6 @@ Cara termudah menggunakan alat ini adalah melalui antarmuka web.
     ```bash
     php -S localhost:8080 -t public public/server.php
     ```
-    *(Atau gunakan skrip `start-server.bat` di Windows)*
 
 2.  **Buka Browser:**
     Akses [http://localhost:8080](http://localhost:8080).
@@ -81,7 +80,3 @@ php bin/god-class-detector analyze src/ > report.json
 ## 🤝 Kontribusi
 
 Kontribusi sangat diterima! Silakan fork repository ini dan buat Pull Request untuk fitur baru atau perbaikan bug.
-
-## 📄 Lisensi
-
-MIT License.

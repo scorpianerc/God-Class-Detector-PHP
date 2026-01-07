@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>God Class Detector - PHP Code Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-slate-50 text-slate-800 min-h-screen font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="flex items-center justify-between h-14">
+                <a href="index.html" class="flex items-center gap-2 font-semibold text-slate-900">
+                    <img src="images/logo.svg" alt="Logo" class="w-8 h-8 object-contain">
+                    <span class="hidden sm:inline">God Class Detector</span>
+                    <span class="sm:hidden">GCD</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden sm:flex items-center gap-6">
+                    <a href="index.html" class="text-sm font-medium text-indigo-600">Analisis</a>
+                    <a href="metrik.html"
+                        class="text-sm text-slate-600 hover:text-indigo-600 transition-colors">Metrik</a>
+                    <a href="faq.html" class="text-sm text-slate-600 hover:text-indigo-600 transition-colors">FAQ</a>
+                </div>
+
+                <!-- Hamburger Button -->
+                <button class="sm:hidden p-2 text-slate-600 hover:text-indigo-600" onclick="toggleMobileMenu()">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div class="hidden sm:hidden pb-4" id="mobileMenu">
+                <div class="flex flex-col gap-2">
+                    <a href="index.html"
+                        class="px-3 py-2 rounded-lg text-sm font-medium text-indigo-600 bg-indigo-50">Analisis</a>
+                    <a href="metrik.html"
+                        class="px-3 py-2 rounded-lg text-sm text-slate-600 hover:bg-slate-100">Metrik</a>
+                    <a href="faq.html" class="px-3 py-2 rounded-lg text-sm text-slate-600 hover:bg-slate-100">FAQ</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <script>
+        function toggleMobileMenu() {
+            var menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+
+    <div class="max-w-4xl mx-auto px-4 py-8">
+
+        <!-- Header -->
+        <header class="text-center mb-8" id="main-header">
+            <h1 class="text-2xl font-bold text-slate-900 mb-2">Analisis Code Smell PHP</h1>
+            <p class="text-slate-500">Deteksi God Class pada proyek PHP Anda</p>
+        </header>
+
+        <!-- Main Card -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 mb-6" id="main-card">
+
+            <!-- Tabs -->
+            <div class="flex gap-2 p-1 bg-slate-100 rounded-lg mb-6">
+                <button
+                    class="tab-btn active flex-1 py-2.5 px-4 rounded-md text-sm font-medium flex items-center justify-center gap-2 transition-all"
+                    data-tab="upload">
+                    <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="17 8 12 3 7 8" />
+                        <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                    Upload ZIP
+                </button>
+                <button
+                    class="tab-btn flex-1 py-2.5 px-4 rounded-md text-sm font-medium flex items-center justify-center gap-2 transition-all"
+                    data-tab="github">
+                    <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                    </svg>
+                    GitHub
+                </button>
+            </div>
+
+            <!-- Error Alert -->
+            <div class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4 text-sm"
+                id="error"></div>
+
+            <!-- Upload Tab -->
+            <div class="tab-content" id="tab-upload">
+                <div class="upload-zone border-2 border-dashed border-slate-300 rounded-xl p-8 text-center cursor-pointer hover:border-indigo-400 hover:bg-indigo-50 transition-all"
+                    id="dropzone">
+                    <svg class="w-12 h-12 text-slate-400 mx-auto mb-3" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="17 8 12 3 7 8" />
+                        <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                    <h3 class="font-semibold text-slate-700 mb-1">Upload file ZIP</h3>
+                    <p class="text-slate-500 text-sm">Drag and drop atau klik untuk memilih</p>
+                    <input type="file" id="fileInput" accept=".zip" class="hidden">
+                </div>
+                <div class="hidden bg-slate-100 rounded-lg px-4 py-3 mt-4 flex items-center gap-3" id="fileInfo">
+                    <svg class="w-5 h-5 text-green-600 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span id="fileName" class="text-sm truncate"></span>
+                </div>
+                <button
+                    class="w-full mt-4 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium py-2.5 px-4 rounded-lg transition-colors"
+                    id="analyzeUpload" disabled>
+                    Analisis
+                </button>
+            </div>
+
+            <!-- GitHub Tab -->
+            <div class="tab-content hidden" id="tab-github">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-slate-700 mb-1.5" for="githubUrl">Repository
+                        URL</label>
+                    <input type="url" id="githubUrl" placeholder="https://github.com/username/repository"
+                        class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-slate-700 mb-1.5" for="branch">Branch</label>
+                    <input type="text" id="branch" placeholder="main" value="main"
+                        class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+                </div>
+                <button
+                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors"
+                    id="analyzeGithub">
+                    Analisis Repository
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <!-- Loading Modal -->
+        <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[100] hidden flex items-center justify-center transition-opacity opacity-0"
+            id="loading">
+            <div
+                class="bg-white rounded-2xl shadow-xl p-8 max-w-sm w-full mx-4 text-center transform scale-95 transition-transform duration-300">
+                <div class="relative w-16 h-16 mx-auto mb-6">
+                    <div class="absolute inset-0 border-4 border-indigo-100 rounded-full"></div>
+                    <div
+                        class="absolute inset-0 border-4 border-indigo-600 rounded-full border-t-transparent animate-spin">
+                    </div>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Menganalisis Kode</h3>
+                <p class="text-slate-500 text-sm">Mohon tunggu sebentar, kami sedang memproses file Anda...</p>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div class="hidden bg-white rounded-xl border border-slate-200 shadow-sm p-6" id="results">
+            <!-- Header Result & New Analysis Button -->
+            <div class="flex items-center justify-between gap-4 mb-6">
+                <h2 class="text-lg font-semibold text-slate-900">Hasil Analisis</h2>
+                <button
+                    class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-2 px-4 rounded-lg transition-colors text-sm whitespace-nowrap"
+                    onclick="location.reload()">
+                    Analisis Baru
+                </button>
+            </div>
+
+            <!-- Summary -->
+            <div class="grid grid-cols-3 gap-3 mb-6" id="summary"></div>
+
+            <!-- Mobile Filter Toggle -->
+            <div class="sm:hidden mb-4 relative">
+                <button onclick="toggleFilterMenu()"
+                    class="w-full flex items-center justify-between px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm text-slate-700">
+                    <span id="currentFilterLabel">Filter: Semua</span>
+                    <svg class="w-5 h-5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+                <div id="mobileFilterMenu"
+                    class="hidden absolute top-full left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-lg z-10 p-2 space-y-1">
+                    <button
+                        class="w-full text-left px-3 py-2 text-sm rounded hover:bg-slate-50 filter-btn-mobile active"
+                        data-filter="all" onclick="selectMobileFilter('all', 'Semua')">Semua</button>
+                    <button class="w-full text-left px-3 py-2 text-sm rounded hover:bg-slate-50 filter-btn-mobile"
+                        data-filter="godclass" onclick="selectMobileFilter('godclass', 'God Class')">God Class</button>
+                    <button class="w-full text-left px-3 py-2 text-sm rounded hover:bg-slate-50 filter-btn-mobile"
+                        data-filter="warning" onclick="selectMobileFilter('warning', 'Peringatan')">Peringatan</button>
+                    <button class="w-full text-left px-3 py-2 text-sm rounded hover:bg-slate-50 filter-btn-mobile"
+                        data-filter="clean" onclick="selectMobileFilter('clean', 'Bersih')">Bersih</button>
+                </div>
+            </div>
+
+            <!-- Desktop Filters -->
+            <div class="hidden sm:flex flex-wrap gap-2 mb-4">
+                <button class="filter-btn active px-3 py-1.5 text-sm rounded-lg border transition-all"
+                    data-filter="all">
+                    Semua
+                </button>
+                <button class="filter-btn px-3 py-1.5 text-sm rounded-lg border transition-all" data-filter="godclass">
+                    God Class
+                </button>
+                <button class="filter-btn px-3 py-1.5 text-sm rounded-lg border transition-all" data-filter="warning">
+                    Peringatan
+                </button>
+                <button class="filter-btn px-3 py-1.5 text-sm rounded-lg border transition-all" data-filter="clean">
+                    Bersih
+                </button>
+            </div>
+
+            <!-- Class List -->
+            <div id="classList"></div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center py-6 text-slate-400 text-sm">
+            PHP God Class Detection Tool
+        </footer>
+    </div>
+
+    <!-- JavaScript Components -->
+    <script src="js/utils/handlers.js"></script>
+    <script src="js/services/analyzer.js"></script>
+    <script src="js/components/tabs.js"></script>
+    <script src="js/components/file-upload.js"></script>
+    <script src="js/components/github.js"></script>
+    <script src="js/components/filter.js"></script>
+    <script src="js/components/pagination.js"></script>
+    <script src="js/components/card.js"></script>
+    <script src="js/components/results.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        function toggleFilterMenu() {
+            document.getElementById('mobileFilterMenu').classList.toggle('hidden');
+        }
+        function selectMobileFilter(filter, label) {
+            // Update label
+            document.getElementById('currentFilterLabel').textContent = 'Filter: ' + label;
+            // Hide menu
+            document.getElementById('mobileFilterMenu').classList.add('hidden');
+            // Trigger actual filter
+            // We need to trigger the desktop buttons click as they are bound to the logic
+            document.querySelector('.filter-btn[data-filter="' + filter + '"]').click();
+        }
+    </script>
+</body>
+
+</html>

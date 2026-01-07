@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - God Class Detector</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-slate-50 text-slate-800 min-h-screen font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="flex items-center justify-between h-14">
+                <a href="index.html" class="flex items-center gap-2 font-semibold text-slate-900">
+                    <img src="images/logo.svg" alt="Logo" class="w-8 h-8 object-contain">
+                    <span class="hidden sm:inline">God Class Detector</span>
+                    <span class="sm:hidden">GCD</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden sm:flex items-center gap-6">
+                    <a href="index.html"
+                        class="text-sm text-slate-600 hover:text-indigo-600 transition-colors">Analisis</a>
+                    <a href="metrik.html"
+                        class="text-sm text-slate-600 hover:text-indigo-600 transition-colors">Metrik</a>
+                    <a href="faq.html" class="text-sm font-medium text-indigo-600">FAQ</a>
+                </div>
+
+                <!-- Hamburger Button -->
+                <button class="sm:hidden p-2 text-slate-600 hover:text-indigo-600" onclick="toggleMobileMenu()">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div class="hidden sm:hidden pb-4" id="mobileMenu">
+                <div class="flex flex-col gap-2">
+                    <a href="index.html"
+                        class="px-3 py-2 rounded-lg text-sm text-slate-600 hover:bg-slate-100">Analisis</a>
+                    <a href="metrik.html"
+                        class="px-3 py-2 rounded-lg text-sm text-slate-600 hover:bg-slate-100">Metrik</a>
+                    <a href="faq.html"
+                        class="px-3 py-2 rounded-lg text-sm font-medium text-indigo-600 bg-indigo-50">FAQ</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <script>
+        function toggleMobileMenu() {
+            var menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+
+    <div class="max-w-4xl mx-auto px-4 py-8">
+
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-2xl font-bold text-slate-900 mb-2">Pertanyaan Umum</h1>
+            <p class="text-slate-500">Jawaban untuk pertanyaan yang sering ditanyakan</p>
+        </header>
+
+        <!-- FAQ Cards -->
+        <div class="space-y-4">
+
+            <!-- FAQ 1 -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <button
+                    class="w-full px-6 py-4 text-left font-medium text-slate-900 flex justify-between items-center hover:bg-slate-50 transition-colors"
+                    onclick="toggleFaq(0)">
+                    <span>Apa itu God Class?</span>
+                    <svg class="w-5 h-5 text-slate-400 transition-transform" id="faq-icon-0"
+                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div class="hidden px-6 pb-4" id="faq-content-0">
+                    <p class="text-slate-600 text-sm">God Class adalah code smell dimana sebuah kelas memiliki terlalu
+                        banyak tanggung jawab. Ciri-cirinya:</p>
+                    <ul class="text-slate-600 text-sm mt-2 space-y-1 list-disc ml-4">
+                        <li>Terlalu banyak method</li>
+                        <li>Terlalu banyak atribut</li>
+                        <li>Kompleksitas tinggi</li>
+                        <li>Method tidak saling terkait</li>
+                        <li>Banyak akses ke data kelas lain</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <button
+                    class="w-full px-6 py-4 text-left font-medium text-slate-900 flex justify-between items-center hover:bg-slate-50 transition-colors"
+                    onclick="toggleFaq(1)">
+                    <span>Apa arti skor di samping card?</span>
+                    <svg class="w-5 h-5 text-slate-400 transition-transform" id="faq-icon-1"
+                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div class="hidden px-6 pb-4" id="faq-content-1">
+                    <p class="text-slate-600 text-sm mb-3">Skor menunjukkan tingkat keparahan God Class dalam skala
+                        0-100:</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 bg-green-100 text-green-700 rounded-lg text-sm font-medium">0-49:
+                            Bersih</span>
+                        <span class="px-3 py-1.5 bg-yellow-100 text-yellow-700 rounded-lg text-sm font-medium">50-69:
+                            Peringatan</span>
+                        <span class="px-3 py-1.5 bg-red-100 text-red-700 rounded-lg text-sm font-medium">70-100: God
+                            Class</span>
+                    </div>
+                    <p class="text-slate-600 text-sm mt-3">Semakin tinggi skor, semakin banyak refactoring yang
+                        diperlukan.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <button
+                    class="w-full px-6 py-4 text-left font-medium text-slate-900 flex justify-between items-center hover:bg-slate-50 transition-colors"
+                    onclick="toggleFaq(2)">
+                    <span>Bagaimana cara memperbaiki God Class?</span>
+                    <svg class="w-5 h-5 text-slate-400 transition-transform" id="faq-icon-2"
+                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div class="hidden px-6 pb-4" id="faq-content-2">
+                    <p class="text-slate-600 text-sm mb-2">Beberapa teknik refactoring yang bisa digunakan:</p>
+                    <ul class="text-slate-600 text-sm space-y-2">
+                        <li class="flex items-start gap-2">
+                            <span class="text-indigo-600 font-medium">Extract Class:</span>
+                            <span>Pisahkan method yang terkait ke kelas baru</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-indigo-600 font-medium">Move Method:</span>
+                            <span>Pindahkan method ke kelas yang memiliki datanya</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-indigo-600 font-medium">Split by Responsibility:</span>
+                            <span>Bagi kelas berdasarkan tanggung jawab tunggal</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-indigo-600 font-medium">Replace Conditional with Polymorphism:</span>
+                            <span>Ganti if/switch dengan inheritance</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <button
+                    class="w-full px-6 py-4 text-left font-medium text-slate-900 flex justify-between items-center hover:bg-slate-50 transition-colors"
+                    onclick="toggleFaq(3)">
+                    <span>Kenapa GitHub import gagal?</span>
+                    <svg class="w-5 h-5 text-slate-400 transition-transform" id="faq-icon-3"
+                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div class="hidden px-6 pb-4" id="faq-content-3">
+                    <p class="text-slate-600 text-sm mb-2">GitHub import membutuhkan beberapa syarat:</p>
+                    <ul class="text-slate-600 text-sm space-y-1 list-disc ml-4">
+                        <li>Repository harus bersifat <strong>public</strong></li>
+                        <li>URL harus valid: https://github.com/username/repository</li>
+                        <li>Nama branch harus benar (default: main atau master)</li>
+                        <li>Server harus terhubung ke internet</li>
+                    </ul>
+                    <p class="text-slate-600 text-sm mt-3">Jika tetap gagal, gunakan opsi Upload ZIP dengan mengunduh
+                        repository secara manual.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <button
+                    class="w-full px-6 py-4 text-left font-medium text-slate-900 flex justify-between items-center hover:bg-slate-50 transition-colors"
+                    onclick="toggleFaq(4)">
+                    <span>Format file apa yang didukung?</span>
+                    <svg class="w-5 h-5 text-slate-400 transition-transform" id="faq-icon-4"
+                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div class="hidden px-6 pb-4" id="faq-content-4">
+                    <ul class="text-slate-600 text-sm space-y-1 list-disc ml-4">
+                        <li>Upload: File ZIP berisi proyek PHP</li>
+                        <li>GitHub: Repository public dengan kode PHP</li>
+                        <li>File yang dianalisis: <code class="bg-slate-100 px-1.5 py-0.5 rounded">.php</code></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- FAQ 6 -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <button
+                    class="w-full px-6 py-4 text-left font-medium text-slate-900 flex justify-between items-center hover:bg-slate-50 transition-colors"
+                    onclick="toggleFaq(5)">
+                    <span>Apakah data saya aman?</span>
+                    <svg class="w-5 h-5 text-slate-400 transition-transform" id="faq-icon-5"
+                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div class="hidden px-6 pb-4" id="faq-content-5">
+                    <p class="text-slate-600 text-sm">Ya. File yang diupload:</p>
+                    <ul class="text-slate-600 text-sm space-y-1 list-disc ml-4 mt-2">
+                        <li>Diproses secara lokal di server</li>
+                        <li>Dihapus otomatis setelah analisis selesai</li>
+                        <li>Tidak disimpan atau dibagikan ke pihak lain</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Contact -->
+        <div class="bg-indigo-50 rounded-xl border border-indigo-100 p-6 mt-6 text-center">
+            <h3 class="font-semibold text-indigo-900 mb-2">Masih ada pertanyaan?</h3>
+            <p class="text-indigo-700 text-sm">Lihat halaman <a href="metrik.html"
+                    class="underline font-medium">Metrik</a> untuk penjelasan detail setiap metrik.</p>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center py-6 text-slate-400 text-sm">
+            PHP God Class Detection Tool
+        </footer>
+    </div>
+
+    <script>
+        function toggleFaq(idx) {
+            var content = document.getElementById('faq-content-' + idx);
+            var icon = document.getElementById('faq-icon-' + idx);
+
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+    </script>
+</body>
+
+</html>

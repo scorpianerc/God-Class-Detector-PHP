@@ -1,0 +1,159 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/**
+ * PHP God Class Detection Tool
+ * 
+ * Usage:
+ *   php bin/god-class-detector <path> [options]
+ * 
+ * Options:
+ *   --format=console|json    Output format (default: console)
+ *   --min-score=<N>          Minimum score to report (default: 0)
+ *   --no-colors              Disable colored output
+ *   --help                   Show this help message
+ */
+
+// Find autoloader
+$autoloaderPaths = [
+    __DIR__ . '/../vendor/autoload.php',
+    __DIR__ . '/../../../autoload.php',
+];
+
+$autoloaderFound = false;
+foreach ($autoloaderPaths as $path) {
+    if (file_exists($path)) {
+        require_once $path;
+        $autoloaderFound = true;
+        break;
+    }
+}
+
+if (!$autoloaderFound) {
+    fwrite(STDERR, "Error: Could not find autoloader. Run 'composer install' first.\n");
+    exit(1);
+}
+
+use GodClass\Analyzer\ClassAnalyzer;
+use GodClass\Config\ThresholdConfig;
+use GodClass\Detector\GodClassDetector;
+use GodClass\Report\ConsoleReport;
+use GodClass\Report\JsonReport;
+
+// Parse command line arguments
+$options = [
+    'format' => 'console',
+    'min-score' => 0,
+    'colors' => true,
+];
+
+$path = null;
+$args = array_slice($argv, 1);
+
+foreach ($args as $arg) {
+    if ($arg === '--help' || $arg === '-h') {
+        showHelp();
+        exit(0);
+    }
+    
+    if (str_starts_with($arg, '--format=')) {
+        $options['format'] = substr($arg, 9);
+    } elseif (str_starts_with($arg, '--min-score=')) {
+        $options['min-score'] = (int) substr($arg, 12);
+    } elseif ($arg === '--no-colors') {
+        $options['colors'] = false;
+    } elseif (!str_starts_with($arg, '-')) {
+        $path = $arg;
+    }
+}
+
+if ($path === null) {
+    fwrite(STDERR, "Error: No path specified.\n\n");
+    showHelp();
+    exit(1);
+}
+
+// Resolve path
+if (!str_starts_with($path, '/') && !preg_match('/^[A-Za-z]:/', $path)) {
+    $path = getcwd() . DIRECTORY_SEPARATOR . $path;
+}
+
+if (!file_exists($path)) {
+    fwrite(STDERR, "Error: Path not found: {$path}\n");
+    exit(1);
+}
+
+// Run analysis
+try {
+    $analyzer = new ClassAnalyzer();
+    $detector = new GodClassDetector(new ThresholdConfig());
+    
+    // Analyze
+    if (is_dir($path)) {
+        $classes = $analyzer->analyzeDirectory($path);
+    } else {
+        $classes = $analyzer->analyzeFile($path);
+    }
+    
+    if (empty($classes)) {
+        fwrite(STDERR, "No PHP classes found in the specified path.\n");
+        exit(0);
+    }
+    
+    // Detect
+    $results = $detector->detectAll($classes);
+    
+    // Generate report
+    $reporter = match ($options['format']) {
+        'json' => new JsonReport(true, $options['min-score']),
+        default => new ConsoleReport($options['colors'], $options['min-score']),
+    };
+    
+    echo $reporter->generate($results);
+    
+    // Exit code based on God Classes found
+    $godClassCount = count(array_filter($results, fn($r) => $r->isGodClass));
+    exit($godClassCount > 0 ? 1 : 0);
+    
+} catch (Exception $e) {
+    fwrite(STDERR, "Error: " . $e->getMessage() . "\n");
+    exit(1);
+}
+
+function showHelp(): void
+{
+    echo <<<HELP
+PHP God Class Detection Tool
+
+Detects God Class code smell in PHP files using static analysis.
+
+Usage:
+  php bin/god-class-detector <path> [options]
+
+Arguments:
+  path                    File or directory to analyze
+
+Options:
+  --format=<format>       Output format: console, json (default: console)
+  --min-score=<N>         Minimum score to report (0-100, default: 0)
+  --no-colors             Disable colored output (console format only)
+  --help, -h              Show this help message
+
+Metrics Analyzed:
+  WMC                     Weighted Methods Count (complexity)
+  LCOM                    Lack of Cohesion of Methods
+  ATFD                    Access to Foreign Data
+  TCC                     Tight Class Cohesion
+  LOC                     Lines of Code
+  MethodCount             Total number of methods
+  AttributeCount          Total number of properties
+
+Examples:
+  php bin/god-class-detector src/
+  php bin/god-class-detector src/MyClass.php --format=json
+  php bin/god-class-detector src/ --min-score=50 --no-colors
+
+HELP;
+}

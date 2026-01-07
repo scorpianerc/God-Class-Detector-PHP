@@ -1,0 +1,7 @@
+/vendor
+.idea
+.vscode
+*.zip
+*.log
+.DS_Store
+public/uploads/

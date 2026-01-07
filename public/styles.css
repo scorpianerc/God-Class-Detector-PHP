@@ -1,0 +1,112 @@
+/* Custom styles for God Class Detector */
+
+/* Tab buttons */
+.tab-btn {
+    color: #64748b;
+    background: transparent;
+}
+
+.tab-btn:hover {
+    color: #334155;
+}
+
+.tab-btn.active {
+    color: #4f46e5;
+    background: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Filter buttons */
+.filter-btn {
+    color: #64748b;
+    background: white;
+    border-color: #e2e8f0;
+}
+
+.filter-btn:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.filter-btn.active {
+    color: #4f46e5;
+    background: #eef2ff;
+    border-color: #c7d2fe;
+}
+
+/* Upload zone drag state */
+.upload-zone.dragover {
+    border-color: #818cf8;
+    background: #eef2ff;
+}
+
+/* Spinner animation */
+.animate-spin {
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Border width for spinner */
+.border-3 {
+    border-width: 3px;
+}
+
+/* Class cards */
+.class-card {
+    border-left-width: 4px;
+}
+
+.class-card-clean {
+    border-left-color: #059669;
+}
+
+.class-card-warning {
+    border-left-color: #d97706;
+}
+
+.class-card-godclass {
+    border-left-color: #dc2626;
+}
+
+/* Score badges */
+.score-low {
+    background-color: #059669;
+}
+
+.score-medium {
+    background-color: #d97706;
+}
+
+.score-high {
+    background-color: #dc2626;
+}
+
+/* Metric items */
+.metric-violated {
+    color: #dc2626;
+}
+
+/* Responsive text truncation */
+.text-wrap-break {
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Hide elements */
+.hidden {
+    display: none;
+}
+
+/* Transition utilities */
+.transition-all {
+    transition: all 0.2s ease;
+}
+
+.transition-colors {
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
